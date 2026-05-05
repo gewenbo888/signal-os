@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SignalOS — Trends, Pain Points & Opportunities Across the Internet | 信号操作系统</title>
+<meta name="description" content="A signal intelligence system that turns 10 internet sources (Reddit, Google Trends, TikTok, Product Hunt, GitHub, Hacker News, X, Meta Ads, Quora, Pinterest) into ranked startup opportunities. Bilingual EN / 中文.">
+<meta name="keywords" content="signal os, trend detection, market research, startup ideas, pain points, opportunity scoring, cross-platform analysis, 信号, 趋势分析, 创业机会">
+<meta name="author" content="Gewenbo">
+<link rel="canonical" href="https://signal.psyverse.fun/">
+<link rel="alternate" hreflang="en" href="https://signal.psyverse.fun/">
+<link rel="alternate" hreflang="zh-CN" href="https://signal.psyverse.fun/">
+<link rel="alternate" hreflang="x-default" href="https://signal.psyverse.fun/">
+<meta property="og:title" content="SignalOS — Detect Trends, Pain Points & Opportunities">
+<meta property="og:description" content="A unified system that turns 10 internet sources into ranked startup opportunities.">
+<meta property="og:url" content="https://signal.psyverse.fun/">
+<meta property="og:site_name" content="Psyverse">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SignalOS · 信号操作系统">
+<meta name="twitter:description" content="Cross-platform signal intelligence for founders and creators.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0a0e16">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"SignalOS","alternateName":"信号操作系统","description":"A signal intelligence system for detecting trends, pain points, and opportunities across the internet.","url":"https://signal.psyverse.fun/","inLanguage":["en","zh-CN"],"author":{"@type":"Person","name":"Gewenbo","url":"https://psyverse.fun/"},"publisher":{"@type":"Organization","name":"Psyverse","url":"https://psyverse.fun/"}}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230a0e16'/><path d='M4 24 L8 16 L12 20 L16 8 L20 16 L24 12 L28 18' fill='none' stroke='%2356e6c8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/><circle cx='16' cy='8' r='2' fill='%23ff7a59'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://analytics-dashboard-two-blue.vercel.app/tracker.js" defer></script>
+<style>
+:root{
+  --void:#0a0e16; --void-2:#11161f; --void-3:#1a212e; --rim:#2a3242;
+  --text:#e6ecf2; --text-2:rgba(230,236,242,.66); --text-3:rgba(230,236,242,.32);
+  --line:rgba(230,236,242,.10); --line-strong:rgba(230,236,242,.24);
+  --signal:#56e6c8;        /* primary signal cyan */
+  --pulse:#ff7a59;          /* pain / urgency orange */
+  --gold:#ffd166;          /* opportunity gold */
+  --azure:#7fb6e0;          /* search / data blue */
+  --plum:#b88fb5;          /* aesthetic / soft */
+  --good:#5ee2a0; --bad:#e07578;
+  --display:'Manrope',system-ui,sans-serif;
+  --sans:'Space Grotesk',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--void);color:var(--text);
+  font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;
+  min-height:100vh;overflow-x:hidden;
+}
+body.zh{font-family:'Noto Sans SC',sans-serif;}
+body.zh .display{font-family:'Noto Serif SC',serif;}
+.display{font-family:var(--display);letter-spacing:-.018em;font-weight:600;}
+.mono{font-family:var(--mono);}
+a{color:var(--signal);text-decoration:none;}
+a:hover{color:var(--gold);}
+
+.bg{position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 22% 18%,rgba(86,230,200,.06) 0%,transparent 50%),
+    radial-gradient(circle at 78% 82%,rgba(255,122,89,.05) 0%,transparent 50%),
+    var(--void);}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(230,236,242,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(230,236,242,.018) 1px,transparent 1px);
+  background-size:48px 48px;}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,14,22,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+.nav-inner{max-width:1320px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:20px;}
+.brand{display:flex;align-items:center;gap:12px;font-weight:600;}
+.brand-mark{width:38px;height:38px;background:var(--void-2);border:1px solid var(--signal);display:grid;place-items:center;position:relative;}
+.brand-mark svg{width:24px;height:24px;}
+.brand-text{font-family:var(--display);font-size:1.32rem;font-weight:700;letter-spacing:-.01em;}
+.brand-text small{display:block;font-family:var(--mono);font-size:.66rem;color:var(--text-3);letter-spacing:.16em;text-transform:uppercase;margin-top:1px;font-weight:400;}
+.nav-links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;}
+.nav-links a{color:var(--text-2);font-size:.78rem;font-weight:500;transition:color .15s;font-family:var(--mono);text-transform:lowercase;letter-spacing:.04em;}
+.nav-links a:hover{color:var(--signal);}
+.lang-btn{padding:6px 14px;border:1px solid var(--line-strong);background:transparent;color:var(--text);border-radius:6px;font-family:var(--mono);font-size:.78rem;cursor:pointer;transition:all .15s;letter-spacing:.06em;}
+.lang-btn:hover{border-color:var(--signal);color:var(--signal);}
+@media(max-width:1100px){.nav-links{display:none;}}
+
+section{padding:110px 32px;position:relative;}
+.wrap{max-width:1320px;margin:0 auto;}
+.eyebrow{display:inline-block;font-family:var(--mono);font-size:.74rem;color:var(--signal);letter-spacing:.22em;text-transform:uppercase;padding:5px 14px;border:1px solid var(--signal);border-radius:999px;margin-bottom:24px;background:rgba(86,230,200,.06);}
+h1{font-family:var(--display);font-size:clamp(2.6rem,6.5vw,5.6rem);line-height:1.02;letter-spacing:-.025em;margin-bottom:24px;font-weight:700;}
+h1 .it{color:var(--gold);font-style:italic;}
+h2{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:14px;font-weight:700;}
+h3{font-family:var(--display);font-size:1.5rem;font-weight:600;margin-bottom:8px;}
+h4{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--signal);margin-bottom:14px;}
+.lede{font-size:1.15rem;color:var(--text-2);max-width:820px;line-height:1.75;}
+.lede em{color:var(--gold);font-style:italic;}
+.section-head{margin-bottom:48px;max-width:840px;}
+
+/* HERO */
+.hero{padding:170px 32px 80px;}
+.hero h1{max-width:1100px;}
+.hero h1 small{display:block;font-family:var(--mono);font-size:.92rem;font-weight:400;color:var(--text-3);letter-spacing:.08em;margin-top:18px;}
+.hero .lede{margin-bottom:36px;font-size:1.2rem;}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn{padding:13px 26px;border-radius:8px;font-family:var(--mono);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;letter-spacing:.04em;}
+.btn-pri{background:var(--signal);color:var(--void);}
+.btn-pri:hover{background:var(--gold);}
+.btn-sec{background:transparent;border-color:var(--line-strong);color:var(--text);}
+.btn-sec:hover{border-color:var(--signal);color:var(--signal);}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:60px;border:1px solid var(--line);background:var(--line);border-radius:12px;overflow:hidden;}
+@media(max-width:780px){.kpi-row{grid-template-columns:repeat(2,1fr);}}
+.kpi{padding:22px 26px;background:var(--void-2);position:relative;}
+.kpi::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--signal);}
+.kpi:nth-child(2)::before{background:var(--pulse);}
+.kpi:nth-child(3)::before{background:var(--gold);}
+.kpi:nth-child(4)::before{background:var(--azure);}
+.kpi .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);margin-bottom:8px;}
+.kpi .val{font-family:var(--display);font-size:2rem;color:var(--signal);line-height:1;font-weight:700;}
+.kpi .dt{font-family:var(--mono);font-size:.72rem;color:var(--text-3);margin-top:8px;}
+
+/* MODULE 1 — SOURCES */
+.src-stage{margin-top:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+@media(max-width:1100px){.src-stage{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:680px){.src-stage{grid-template-columns:repeat(2,1fr);}}
+.src-card{padding:22px;background:var(--void-2);border:1px solid var(--line);border-radius:10px;border-top:3px solid;transition:all .2s;}
+.src-card:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.4);}
+.src-card.s1{border-top-color:var(--pulse);}
+.src-card.s2{border-top-color:var(--azure);}
+.src-card.s3{border-top-color:#ff5b9d;}
+.src-card.s4{border-top-color:var(--gold);}
+.src-card.s5{border-top-color:var(--good);}
+.src-card.s6{border-top-color:var(--signal);}
+.src-card.s7{border-top-color:var(--plum);}
+.src-card.s8{border-top-color:var(--azure);}
+.src-card.s9{border-top-color:var(--gold);}
+.src-card.s10{border-top-color:#e0a0c8;}
+.src-card .name{font-family:var(--display);font-size:1.05rem;font-weight:600;}
+.src-card .signal-type{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;}
+.src-card.s1 .signal-type{color:var(--pulse);}
+.src-card.s2 .signal-type{color:var(--azure);}
+.src-card.s3 .signal-type{color:#ff5b9d;}
+.src-card.s4 .signal-type{color:var(--gold);}
+.src-card.s5 .signal-type{color:var(--good);}
+.src-card.s6 .signal-type{color:var(--signal);}
+.src-card.s7 .signal-type{color:var(--plum);}
+.src-card.s8 .signal-type{color:var(--azure);}
+.src-card.s9 .signal-type{color:var(--gold);}
+.src-card.s10 .signal-type{color:#e0a0c8;}
+.src-card p{font-size:.86rem;color:var(--text-2);margin-top:10px;line-height:1.65;}
+.src-card .stats{margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:.72rem;color:var(--text-3);display:flex;justify-content:space-between;}
+.src-card .stats b{color:var(--signal);}
+
+/* MODULE 2 — PAIN EXTRACTOR */
+.pain-stage{margin-top:30px;background:var(--void-2);border:1px solid var(--line);border-radius:12px;padding:30px;}
+.pain-tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap;}
+.pain-tab{padding:7px 14px;background:transparent;border:1px solid var(--line);color:var(--text-2);font-family:var(--mono);font-size:.78rem;cursor:pointer;border-radius:6px;letter-spacing:.04em;transition:all .15s;}
+.pain-tab.active,.pain-tab:hover{border-color:var(--pulse);color:var(--pulse);background:rgba(255,122,89,.06);}
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+@media(max-width:780px){.pain-grid{grid-template-columns:1fr;}}
+.pain-quote{padding:22px;background:var(--void);border:1px solid var(--line);border-left:3px solid var(--pulse);}
+.pain-quote .source{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--pulse);}
+.pain-quote .text{font-family:var(--display);font-size:1.04rem;font-style:italic;color:var(--text);margin:8px 0 12px;line-height:1.55;}
+.pain-quote .meta{font-family:var(--mono);font-size:.74rem;color:var(--text-3);}
+.pain-quote .signals{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;}
+.pain-tag{padding:3px 10px;background:rgba(255,122,89,.08);border:1px solid var(--pulse);font-family:var(--mono);font-size:.7rem;color:var(--pulse);border-radius:999px;}
+
+/* MODULE 3 — TREND ENGINE */
+.trend-stage{margin-top:30px;background:var(--void-2);border:1px solid var(--line);border-radius:12px;padding:30px;}
+.trend-list{display:flex;flex-direction:column;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.trend-row{display:grid;grid-template-columns:60px 2fr 100px 120px 100px;gap:14px;padding:16px 20px;background:var(--void);align-items:center;}
+.trend-row.head{background:var(--void-3);font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);}
+.trend-row .rank{font-family:var(--display);font-size:1.5rem;font-weight:700;color:var(--gold);}
+.trend-row .topic{font-family:var(--display);font-size:1.04rem;font-weight:500;}
+.trend-row .topic small{display:block;font-family:var(--sans);font-size:.78rem;color:var(--text-3);font-style:italic;margin-top:2px;font-weight:400;}
+.trend-row .velocity{font-family:var(--mono);font-size:.92rem;color:var(--good);}
+.trend-row .velocity.med{color:var(--gold);}
+.trend-row .velocity.low{color:var(--text-2);}
+.trend-row .platforms{display:flex;gap:3px;flex-wrap:wrap;}
+.trend-row .pf-pill{padding:2px 7px;background:var(--void-3);border:1px solid var(--line);font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;color:var(--text-2);border-radius:3px;}
+.trend-row .score{font-family:var(--mono);font-size:.86rem;color:var(--signal);font-weight:600;text-align:right;}
+@media(max-width:880px){.trend-row{grid-template-columns:50px 1fr 80px;}.trend-row > .platforms,.trend-row > .velocity{display:none;}.trend-row.head{display:none;}}
+
+/* MODULE 4 — IDEA GENERATOR */
+.idea-stage{margin-top:30px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+@media(max-width:880px){.idea-stage{grid-template-columns:1fr;}}
+.idea-card{padding:26px;background:var(--void-2);border:1px solid var(--line);border-radius:10px;}
+.idea-card .num{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.idea-card h5{font-family:var(--display);font-size:1.4rem;font-weight:700;margin:6px 0 10px;line-height:1.25;}
+.idea-card p{font-size:.92rem;color:var(--text-2);line-height:1.7;margin-bottom:14px;}
+.idea-card .mix{margin:14px 0;padding:12px 14px;background:var(--void);border:1px dashed var(--line);font-family:var(--mono);font-size:.78rem;color:var(--text-2);line-height:1.65;}
+.idea-card .mix b{color:var(--signal);font-style:normal;}
+.idea-card .scores{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);}
+.idea-score{padding:8px;background:var(--void);border:1px solid var(--line);text-align:center;border-radius:4px;}
+.idea-score .k{font-family:var(--mono);font-size:.62rem;color:var(--text-3);letter-spacing:.08em;text-transform:uppercase;}
+.idea-score .v{font-family:var(--display);font-size:1rem;font-weight:600;margin-top:2px;}
+.idea-score.demand .v{color:var(--good);}
+.idea-score.comp .v{color:var(--pulse);}
+.idea-score.novel .v{color:var(--gold);}
+.idea-score.speed .v{color:var(--signal);}
+.idea-card .total{margin-top:14px;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:linear-gradient(90deg,rgba(86,230,200,.08),rgba(255,209,102,.06));border:1px solid var(--line);border-radius:6px;}
+.idea-card .total .lbl{font-family:var(--mono);font-size:.74rem;color:var(--text-2);letter-spacing:.1em;text-transform:uppercase;}
+.idea-card .total .v{font-family:var(--display);font-size:1.4rem;color:var(--gold);font-weight:700;}
+
+/* MODULE 5 — SCORING */
+.score-stage{margin-top:30px;background:var(--void-2);border:1px solid var(--line);border-radius:12px;padding:30px;display:grid;grid-template-columns:1fr 1.4fr;gap:30px;}
+@media(max-width:880px){.score-stage{grid-template-columns:1fr;}}
+.score-formula{padding:24px;background:var(--void);border:1px solid var(--line);border-radius:8px;}
+.score-formula h5{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.score-formula .eq{font-family:var(--mono);font-size:.96rem;color:var(--text);line-height:1.9;}
+.score-formula .eq b{color:var(--signal);}
+.score-formula .eq .plus{color:var(--good);}
+.score-formula .eq .minus{color:var(--pulse);}
+.score-formula p{margin-top:14px;color:var(--text-2);font-size:.9rem;line-height:1.7;}
+.score-axes{display:flex;flex-direction:column;gap:10px;}
+.score-axis{padding:14px 18px;background:var(--void);border:1px solid var(--line);border-radius:6px;border-left:3px solid;}
+.score-axis.s1{border-left-color:var(--good);}
+.score-axis.s2{border-left-color:var(--signal);}
+.score-axis.s3{border-left-color:var(--gold);}
+.score-axis.s4{border-left-color:var(--pulse);}
+.score-axis .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.score-axis .name{font-family:var(--display);font-size:1.04rem;font-weight:600;}
+.score-axis .name small{display:block;font-family:var(--mono);font-size:.7rem;color:var(--text-3);font-weight:400;letter-spacing:.06em;margin-top:1px;}
+.score-axis .weight{font-family:var(--mono);font-size:.84rem;color:var(--gold);font-weight:600;}
+.score-axis p{font-size:.88rem;color:var(--text-2);line-height:1.65;}
+
+/* MODULE 6 — CORRELATION */
+.corr-stage{margin-top:30px;background:var(--void-2);border:1px solid var(--line);border-radius:12px;padding:30px;}
+.corr-canvas{height:540px;background:radial-gradient(ellipse at center,var(--void-3),var(--void-2));border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.corr-canvas svg{width:100%;height:100%;display:block;}
+.corr-cases{margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+@media(max-width:880px){.corr-cases{grid-template-columns:1fr;}}
+.corr-case{padding:18px;background:var(--void);border:1px solid var(--line);border-radius:6px;border-top:2px solid var(--signal);}
+.corr-case .lbl{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);}
+.corr-case h6{font-family:var(--display);font-size:1.04rem;font-weight:600;margin:6px 0 8px;}
+.corr-case p{font-size:.86rem;color:var(--text-2);line-height:1.65;}
+
+/* MODULE 7 — DASHBOARD */
+.dash-stage{margin-top:30px;background:var(--void-2);border:1px solid var(--line);border-radius:12px;padding:30px;}
+.dash-filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;align-items:center;}
+.dash-filter{padding:8px 14px;background:var(--void);border:1px solid var(--line);color:var(--text-2);font-family:var(--mono);font-size:.76rem;cursor:pointer;border-radius:6px;letter-spacing:.04em;transition:all .15s;}
+.dash-filter.active,.dash-filter:hover{border-color:var(--signal);color:var(--signal);background:rgba(86,230,200,.06);}
+.dash-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;}
+@media(max-width:980px){.dash-grid{grid-template-columns:1fr;}}
+.dash-chart-card{padding:24px;background:var(--void);border:1px solid var(--line);border-radius:8px;}
+.dash-chart-card h5{font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);margin-bottom:14px;}
+.dash-chart-card svg{width:100%;height:280px;display:block;}
+.dash-side{display:flex;flex-direction:column;gap:12px;}
+.dash-stat{padding:18px;background:var(--void);border:1px solid var(--line);border-radius:8px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;}
+.dash-stat .k{font-family:var(--mono);font-size:.7rem;color:var(--text-3);letter-spacing:.12em;text-transform:uppercase;}
+.dash-stat .k small{display:block;font-family:var(--sans);font-size:.86rem;color:var(--text);font-weight:400;margin-top:2px;letter-spacing:0;text-transform:none;}
+.dash-stat .v{font-family:var(--display);font-size:1.6rem;font-weight:700;line-height:1;}
+.dash-stat .v.up{color:var(--good);}
+.dash-stat .v.dn{color:var(--pulse);}
+.dash-stat .v.steady{color:var(--gold);}
+.dash-heatmap{margin-top:18px;}
+.heatmap-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.heatmap-cell{aspect-ratio:1;background:var(--void);border-radius:2px;}
+
+/* MODULE 8 — FUTURE */
+.fut-stage{margin-top:30px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media(max-width:980px){.fut-stage{grid-template-columns:1fr;}}
+.fut-card{padding:30px;background:var(--void-2);border:1px solid var(--line);border-radius:10px;border-top:3px solid var(--gold);}
+.fut-card .conf{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);}
+.fut-card h5{font-family:var(--display);font-size:1.4rem;font-weight:700;margin:6px 0 12px;}
+.fut-card p{color:var(--text);font-size:.94rem;line-height:1.7;margin-bottom:14px;}
+.fut-card .basis{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:.76rem;color:var(--text-2);line-height:1.65;}
+.fut-card .basis b{color:var(--signal);}
+.fut-card .timing{margin-top:10px;font-family:var(--mono);font-size:.74rem;color:var(--gold);}
+
+/* STRIPS */
+.strip{padding:74px 32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--void-2),var(--void));}
+.strip-quote{font-family:var(--display);font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:600;text-align:center;max-width:980px;margin:0 auto;line-height:1.32;letter-spacing:-.02em;}
+.strip-quote .accent{color:var(--signal);}
+.strip-quote .gold{color:var(--gold);}
+.strip-attr{text-align:center;font-family:var(--mono);font-size:.74rem;color:var(--text-3);margin-top:20px;letter-spacing:.16em;text-transform:uppercase;}
+
+footer{padding:74px 32px 36px;border-top:1px solid var(--line);background:var(--void-2);}
+.foot-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:2fr repeat(3,1fr);gap:32px;}
+@media(max-width:740px){.foot-grid{grid-template-columns:1fr 1fr;}}
+.foot-col h5{font-family:var(--mono);font-size:.7rem;color:var(--text-3);letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px;}
+.foot-col a{display:block;padding:5px 0;color:var(--text-2);font-size:.86rem;transition:color .15s;}
+.foot-col a:hover{color:var(--signal);}
+.foot-bot{max-width:1320px;margin:32px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--mono);font-size:.74rem;color:var(--text-3);}
+
+.disclaimer{padding:16px 22px;background:var(--void);border-left:3px solid var(--azure);font-family:var(--mono);font-size:.78rem;color:var(--text-2);line-height:1.65;font-style:italic;margin-top:24px;border-radius:0 6px 6px 0;}
+.disclaimer b{color:var(--azure);font-style:normal;}
+
+.fadeup{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s;}
+.fadeup.in{opacity:1;transform:translateY(0);}
+*::-webkit-scrollbar{width:8px;height:8px;}
+*::-webkit-scrollbar-track{background:var(--void);}
+*::-webkit-scrollbar-thumb{background:var(--rim);border-radius:4px;}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M3 18 L7 12 L9 14 L12 6 L15 12 L18 9 L21 14" fill="none" stroke="#56e6c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="6" r="1.5" fill="#ff7a59"/></svg></div>
+      <div class="brand-text">
+        <span data-en="SignalOS" data-zh="信号操作系统"></span>
+        <small data-en="Trend intelligence" data-zh="趋势情报"></small>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#sources" data-en="sources" data-zh="数据源"></a>
+      <a href="#pain" data-en="pain" data-zh="痛点"></a>
+      <a href="#trends" data-en="trends" data-zh="趋势"></a>
+      <a href="#ideas" data-en="ideas" data-zh="点子"></a>
+      <a href="#scoring" data-en="scoring" data-zh="评分"></a>
+      <a href="#correlation" data-en="correlation" data-zh="相关"></a>
+      <a href="#dashboard" data-en="dashboard" data-zh="仪表盘"></a>
+      <a href="#future" data-en="future" data-zh="未来"></a>
+    </div>
+    <button class="lang-btn" id="lang-btn">中文</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding:170px 32px 80px;">
+  <div class="wrap">
+    <div class="eyebrow">
+      <span data-en="DETECT TRENDS · PAIN · OPPORTUNITIES" data-zh="探测趋势 · 痛点 · 机会"></span>
+    </div>
+    <h1>
+      <span data-en="The internet is screaming.<br>Most founders <span class='it'>don't listen</span>." data-zh="互联网在尖叫。<br>多数创始人<span class='it'>不听</span>。"></span>
+      <small data-en="10 sources · cross-platform correlation · ranked opportunity scoring · weak-signal future projection" data-zh="10 个数据源 · 跨平台相关 · 机会评分 · 弱信号未来预测"></small>
+    </h1>
+    <p class="lede">
+      <span data-en="SignalOS is a <em>signal intelligence system</em> that turns ten internet sources — Reddit, Google Trends, TikTok, Product Hunt, GitHub, Hacker News, X, Meta Ads, Quora, Pinterest — into ranked startup opportunities. Pain extraction, trend velocity, cross-platform alignment, and weak-signal future prediction. <em>Not a data dump. A decision tool.</em>" data-zh="SignalOS 是一套<em>信号情报系统</em>，将十个互联网来源 —— Reddit、Google Trends、TikTok、Product Hunt、GitHub、Hacker News、X、Meta 广告、Quora、Pinterest —— 转化为有序的创业机会。痛点提取、趋势速度、跨平台对齐、与弱信号未来预测。<em>不是数据堆积。是决策工具。</em>"></span>
+    </p>
+    <div class="cta-row">
+      <a href="#sources" class="btn btn-pri"><span data-en="Open the sources" data-zh="打开数据源"></span> →</a>
+      <a href="#ideas" class="btn btn-sec"><span data-en="See ranked ideas" data-zh="查看排序点子"></span></a>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="lbl" data-en="Active sources" data-zh="活跃数据源"></div><div class="val">10</div><div class="dt" data-en="across 5 categories" data-zh="跨 5 个类别"></div></div>
+      <div class="kpi"><div class="lbl" data-en="Signals / day" data-zh="每日信号"></div><div class="val">~2.4M</div><div class="dt" data-en="aggregated daily" data-zh="日均聚合"></div></div>
+      <div class="kpi"><div class="lbl" data-en="Trends tracked" data-zh="跟踪趋势"></div><div class="val">~1,800</div><div class="dt" data-en="velocity > 5%/wk" data-zh="速度 > 5%/周"></div></div>
+      <div class="kpi"><div class="lbl" data-en="Aligned signals" data-zh="对齐信号"></div><div class="val">~120</div><div class="dt" data-en="3+ platforms agree" data-zh="3+ 平台一致"></div></div>
+    </div>
+
+    <div class="disclaimer">
+      <b data-en="On data:" data-zh="关于数据："></b> <span data-en="The trends, pain quotes, and opportunity scores in this atlas are <em>illustrative samples</em> demonstrating how the system works. A live deployment would ingest real-time data via each platform's APIs (Reddit JSON, Google Trends, TikTok Creative Center, Product Hunt API, GitHub Search, HN Algolia, X API, Meta Ad Library, Quora scraping, Pinterest Trends API)." data-zh="本图谱中的趋势、痛点引言与机会评分为<em>示意性样本</em>，演示系统如何运作。实际部署将通过各平台 API 实时摄取数据（Reddit JSON、Google Trends、TikTok Creative Center、Product Hunt API、GitHub Search、HN Algolia、X API、Meta 广告库、Quora 抓取、Pinterest Trends API）。"></span>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="The next <span class='accent'>great product</span><br>is already a <span class='gold'>complaint</span> on Reddit." data-zh="下一个<span class='accent'>伟大产品</span>，<br>已是 Reddit 上的一条<span class='gold'>抱怨</span>。"></span>
+    </p>
+    <p class="strip-attr" data-en="— SignalOS · Premise" data-zh="— SignalOS · 前提"></p>
+  </div>
+</section>
+
+<!-- MODULE 1 — SOURCES -->
+<section id="sources">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 01 · <span data-en="Signal Ingestion Layer" data-zh="信号摄取层"></span></h4>
+      <h2><span data-en="Ten sources. Five categories. One stream." data-zh="十个来源。五个类别。一条流。"></span></h2>
+      <p class="lede"><span data-en="Each platform reveals a different signal type. Reddit is honest pain. Google Trends is intent. TikTok is novelty. Product Hunt is competition. GitHub is technical maturity. Hacker News is taste. The art is reading them <em>together</em>." data-zh="每个平台揭示不同信号类型。Reddit 是真实痛点。Google Trends 是意图。TikTok 是新奇。Product Hunt 是竞争。GitHub 是技术成熟度。Hacker News 是品味。艺术在于<em>合在一起</em>读。"></span></p>
+    </div>
+
+    <div class="src-stage" id="src-stage"></div>
+  </div>
+</section>
+
+<!-- MODULE 2 — PAIN -->
+<section id="pain" style="background:linear-gradient(180deg,var(--void),var(--void-2),var(--void));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 02 · <span data-en="Pain Point Extractor" data-zh="痛点提取器"></span></h4>
+      <h2><span data-en="People tell you exactly what to build." data-zh="人们会准确告诉你该做什么。"></span></h2>
+      <p class="lede"><span data-en="Filter Reddit, Quora, and HN comments for high-emotion phrases: <em>"I hate when..."</em>, <em>"why is there no..."</em>, <em>"someone please make..."</em>. Each match is a half-built product brief. Filter by category to see what each domain is asking for." data-zh="过滤 Reddit、Quora、HN 评论中的高情绪短语：<em>"我恨..."</em>、<em>"为什么没有..."</em>、<em>"求谁做一个..."</em>。每条匹配都是半成品产品简报。按类别筛选，看每个领域在求什么。"></span></p>
+    </div>
+
+    <div class="pain-stage">
+      <div class="pain-tabs" id="pain-tabs"></div>
+      <div class="pain-grid" id="pain-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3 — TRENDS -->
+<section id="trends">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 03 · <span data-en="Trend Detection Engine" data-zh="趋势检测引擎"></span></h4>
+      <h2><span data-en="Velocity matters more than volume." data-zh="速度比量更重要。"></span></h2>
+      <p class="lede"><span data-en="A million people searching for something already known is just a market. <em>Five thousand people searching for it for the first time this week</em> is an opportunity. The trend engine ranks topics by week-over-week growth, weights by cross-platform consistency, and surfaces the top 12." data-zh="百万人搜索已知之物只是一个市场。<em>本周五千人首次搜索它</em>才是机会。趋势引擎按周环比增长排序主题，按跨平台一致性加权，浮现 Top 12。"></span></p>
+    </div>
+
+    <div class="trend-stage">
+      <div class="trend-list" id="trend-list"></div>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="A <span class='accent'>weak signal</span> on three platforms<br>is louder than a <span class='gold'>strong signal</span> on one." data-zh="三个平台上的<span class='accent'>弱信号</span>，<br>比一个平台上的<span class='gold'>强信号</span>更响。"></span>
+    </p>
+    <p class="strip-attr" data-en="— SignalOS · Postulate III" data-zh="— SignalOS · 公设三"></p>
+  </div>
+</section>
+
+<!-- MODULE 4 — IDEAS -->
+<section id="ideas">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 04 · <span data-en="Idea Generator" data-zh="点子生成器"></span></h4>
+      <h2><span data-en="Pain × trend × scarcity = opportunity." data-zh="痛点 × 趋势 × 稀缺 = 机会。"></span></h2>
+      <p class="lede"><span data-en="The generator combines verified pain points with rising trends and competitive density, then scores each opportunity on four axes (demand, competition, novelty, growth speed). Scores are illustrative — but the <em>combinatorial logic</em> is exactly the system." data-zh="生成器将已验证痛点与上升趋势、竞争密度结合，并在四个维度上为每个机会打分（需求、竞争、新奇、增长速度）。分数为示意 —— 但<em>组合逻辑</em>正是系统本身。"></span></p>
+    </div>
+
+    <div class="idea-stage" id="idea-stage"></div>
+  </div>
+</section>
+
+<!-- MODULE 5 — SCORING -->
+<section id="scoring" style="background:linear-gradient(180deg,var(--void),var(--void-2),var(--void));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 05 · <span data-en="Signal Scoring System" data-zh="信号评分系统"></span></h4>
+      <h2><span data-en="Four axes. One number." data-zh="四个维度。一个数字。"></span></h2>
+      <p class="lede"><span data-en="Every opportunity reduces to a single score so you can rank, filter, and act. The formula privileges <em>aligned, fast-growing, lightly-competed signals</em> — and penalizes generic high-volume topics that big incumbents already serve well." data-zh="每个机会简化为单一分数，便于排序、筛选、行动。公式偏好<em>对齐、快速增长、竞争稀疏的信号</em> —— 并惩罚已被现有巨头良好服务的通用高量主题。"></span></p>
+    </div>
+
+    <div class="score-stage">
+      <div class="score-formula">
+        <h5 data-en="THE SCORING FUNCTION" data-zh="评分函数"></h5>
+        <div class="eq">
+          <b>Opportunity</b> =<br>
+          <span class="plus">+</span> <b>Signal Strength</b> · 0.30<br>
+          <span class="plus">+</span> <b>Growth Rate</b> · 0.30<br>
+          <span class="plus">+</span> <b>Cross-Platform Alignment</b> · 0.25<br>
+          <span class="minus">−</span> <b>Competition Density</b> · 0.15
+        </div>
+        <p data-en="Each component normalized to 0-100. Final score capped at 100. Above 70 = pursue; 40-70 = niche; below 40 = noise." data-zh="各分量归一化到 0-100。最终分上限 100。>70 = 值得追；40-70 = 利基；<40 = 噪声。"></p>
+      </div>
+      <div class="score-axes" id="score-axes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 6 — CORRELATION -->
+<section id="correlation">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 06 · <span data-en="Cross-Signal Correlation" data-zh="跨信号相关"></span></h4>
+      <h2><span data-en="Three platforms agreeing isn't a coincidence." data-zh="三个平台一致，不是巧合。"></span></h2>
+      <p class="lede"><span data-en="The correlation graph maps each topic across platforms. Edges show how strongly platforms agree. Nodes with 3+ inbound edges from different platform-types are <em>aligned signals</em> — high-confidence opportunities. The graph below shows ten topics with their alignment patterns." data-zh="相关图将每个主题映射到各平台。边显示平台间一致强度。来自不同平台类型的 3+ 入边节点为<em>对齐信号</em> —— 高置信度机会。下图显示十个主题与其对齐模式。"></span></p>
+    </div>
+
+    <div class="corr-stage">
+      <div class="corr-canvas">
+        <svg id="corr-svg" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="corr-cases" id="corr-cases"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 7 — DASHBOARD -->
+<section id="dashboard" style="background:linear-gradient(180deg,var(--void),var(--void-2),var(--void));">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 07 · <span data-en="Dashboard & Explorer" data-zh="仪表盘与探索"></span></h4>
+      <h2><span data-en="The whole system, at a glance." data-zh="整个系统，一目了然。"></span></h2>
+      <p class="lede"><span data-en="A founder's daily view: signal-strength chart over 30 days, top-moving categories, geographic activity heatmap, and the 4 highest-scoring opportunities right now. Filter by industry, geography, time window." data-zh="创始人日常视图：30 日信号强度图、Top 移动类别、地理活动热图、当下最高分的 4 个机会。按行业、地理、时间窗口筛选。"></span></p>
+    </div>
+
+    <div class="dash-stage">
+      <div class="dash-filters" id="dash-filters"></div>
+      <div class="dash-grid">
+        <div class="dash-chart-card">
+          <h5 data-en="SIGNAL STRENGTH · 30 DAYS" data-zh="信号强度 · 30 日"></h5>
+          <svg id="dash-chart" viewBox="0 0 800 280" preserveAspectRatio="none"></svg>
+        </div>
+        <div class="dash-side" id="dash-side"></div>
+      </div>
+      <div class="dash-heatmap" style="margin-top:24px;">
+        <h5 style="font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);margin-bottom:14px;" data-en="ACTIVITY HEATMAP · 7 DAYS × 24 HOURS" data-zh="活跃度热图 · 7 日 × 24 时"></h5>
+        <div class="heatmap-grid" id="heatmap-grid"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 8 — FUTURE -->
+<section id="future">
+  <div class="wrap">
+    <div class="section-head">
+      <h4>Module 08 · <span data-en="Future Projection" data-zh="未来投射"></span></h4>
+      <h2><span data-en="Weak signals today. Categories tomorrow." data-zh="今日弱信号。明日类目。"></span></h2>
+      <p class="lede"><span data-en="The most valuable signals are the ones too small to be obvious. The future-projection module identifies weak signals today (low absolute volume, but unusual growth or unusual cross-platform spread) and projects them forward 3–18 months. With confidence intervals — because most are wrong, but the ones that aren't, pay for everything." data-zh="最有价值的信号正是那些小到不显眼者。未来投射模块识别当前弱信号（绝对量低，但增长异常或跨平台扩散异常），并向前投射 3-18 个月。带置信区间 —— 因为多数是错的，但对的那少数，赚回一切。"></span></p>
+    </div>
+
+    <div class="fut-stage" id="fut-stage"></div>
+  </div>
+</section>
+
+<section class="strip">
+  <div class="wrap">
+    <p class="strip-quote">
+      <span data-en="<span class='accent'>Listen</span> to the internet.<br>It is <span class='gold'>narrating its own future</span>." data-zh="<span class='accent'>聆听</span>互联网。<br>它正在<span class='gold'>讲述自己的未来</span>。"></span>
+    </p>
+    <p class="strip-attr" data-en="— SignalOS · Coda" data-zh="— SignalOS · 尾声"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-grid">
+    <div class="foot-col">
+      <div class="brand" style="margin-bottom:18px;">
+        <div class="brand-mark"><svg viewBox="0 0 24 24"><path d="M3 18 L7 12 L9 14 L12 6 L15 12 L18 9 L21 14" fill="none" stroke="#56e6c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="6" r="1.5" fill="#ff7a59"/></svg></div>
+        <div class="brand-text">
+          <span data-en="SignalOS" data-zh="信号操作系统"></span>
+          <small data-en="Trend intelligence" data-zh="趋势情报"></small>
+        </div>
+      </div>
+      <p style="color:var(--text-2);font-size:.92rem;max-width:340px;line-height:1.7;font-style:italic;" data-en="A signal intelligence system for founders and creators. Part of the Psyverse portfolio." data-zh="为创始人与创作者打造的信号情报系统。Psyverse 矩阵的一员。"></p>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Modules" data-zh="模块"></h5>
+      <a href="#sources" data-en="Sources" data-zh="数据源"></a>
+      <a href="#pain" data-en="Pain Extractor" data-zh="痛点提取"></a>
+      <a href="#trends" data-en="Trend Engine" data-zh="趋势引擎"></a>
+      <a href="#ideas" data-en="Idea Generator" data-zh="点子生成器"></a>
+      <a href="#scoring" data-en="Scoring" data-zh="评分"></a>
+      <a href="#correlation" data-en="Correlation" data-zh="相关"></a>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Sister Sites" data-zh="姊妹站点"></h5>
+      <a href="https://chain.psyverse.fun" data-en="Chain Essence" data-zh="链之本质"></a>
+      <a href="https://org.psyverse.fun" data-en="Organization Atlas" data-zh="组织图谱"></a>
+      <a href="https://truth.psyverse.fun" data-en="Truth Engine" data-zh="真理引擎"></a>
+      <a href="https://reality.psyverse.fun" data-en="Reality Explorer" data-zh="现实解析器"></a>
+    </div>
+    <div class="foot-col">
+      <h5 data-en="Network" data-zh="网络"></h5>
+      <a href="https://psyverse.fun">Psyverse</a>
+      <a href="https://github.com/gewenbo888/signal-os">GitHub</a>
+      <a href="mailto:gewenbo84@gmail.com">Contact</a>
+    </div>
+  </div>
+  <div class="foot-bot">
+    <span>© 2026 Psyverse · SignalOS · 信号操作系统</span>
+    <span data-en="Built by Gewenbo (戈文波) · v1.0" data-zh="戈文波 制作 · v1.0"></span>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════ DATA ════════════════════════ */
+
+const SOURCES = [
+  { cls:'s1', name:'Reddit', signalType:{en:'PAIN', zh:'痛点'}, desc:{en:'Anonymous, long-form, high-emotion. The most honest dataset on the internet.', zh:'匿名、长篇、高情绪。互联网最诚实的数据集。'}, cat:'pain', vol:'~52M posts/day' },
+  { cls:'s2', name:'Google Trends', signalType:{en:'INTENT', zh:'意图'}, desc:{en:'Search demand, normalized over time and geography. Lagging on novelty, leading on adoption.', zh:'搜索需求，按时间与地理归一化。新奇上滞后，采用上领先。'}, cat:'demand', vol:'~8.5B queries/day' },
+  { cls:'s3', name:'TikTok', signalType:{en:'NOVELTY', zh:'新奇'}, desc:{en:'Short-video formats reveal aesthetic, emotional, and behavioral trends 6-12 months early.', zh:'短视频格式比主流早 6-12 个月揭示美学、情绪、行为趋势。'}, cat:'novelty', vol:'~150B views/day' },
+  { cls:'s4', name:'Product Hunt', signalType:{en:'COMPETITION', zh:'竞争'}, desc:{en:'New products launched daily. The competitive density layer for any opportunity space.', zh:'每日上线新产品。任意机会空间的竞争密度层。'}, cat:'competition', vol:'~50 launches/day' },
+  { cls:'s5', name:'GitHub', signalType:{en:'TECH SIGNAL', zh:'技术信号'}, desc:{en:'Star velocity on libraries reveals what developers are building 18 months before products ship.', zh:'代码库的星标速度，比产品发布早 18 个月揭示开发者在做什么。'}, cat:'tech', vol:'~120k repos/day' },
+  { cls:'s6', name:'Hacker News', signalType:{en:'TASTE', zh:'品味'}, desc:{en:'Silicon Valley\'s daily front page. Aggregated curation by ~5M technical readers.', zh:'硅谷的每日头版。约 500 万技术读者的聚合策展。'}, cat:'taste', vol:'~250 stories/day' },
+  { cls:'s7', name:'X / Twitter', signalType:{en:'INSIGHT', zh:'洞察'}, desc:{en:'Threads, hot takes, public arguments. Where ideas form and dissolve in real time.', zh:'帖子、热议、公开辩论。理念实时形成与消解之处。'}, cat:'insight', vol:'~500M tweets/day' },
+  { cls:'s8', name:'Meta Ad Library', signalType:{en:'CAPITAL', zh:'资本'}, desc:{en:'Public archive of every ad on Meta. Reveals which problems competitors are paying to solve.', zh:'Meta 上每条广告的公开档案。揭示竞争对手付费解决的是什么问题。'}, cat:'competition', vol:'~10M+ active ads' },
+  { cls:'s9', name:'Quora', signalType:{en:'QUESTIONS', zh:'问题'}, desc:{en:'Questions reveal what users are confused about. Confusion = unsolved problem = opportunity.', zh:'问题揭示用户困惑何处。困惑 = 未解决的问题 = 机会。'}, cat:'pain', vol:'~10k questions/day' },
+  { cls:'s10', name:'Pinterest Predicts', signalType:{en:'AESTHETIC', zh:'审美'}, desc:{en:'Annual prediction report from 500M+ aesthetic searches. Highly accurate on consumer-product mood 12-18 months ahead.', zh:'来自 5 亿+ 审美搜索的年度预测报告。对未来 12-18 个月消费品情绪极为准确。'}, cat:'aesthetic', vol:'~5B searches/yr' },
+];
+
+const PAIN_CATEGORIES = [
+  { id:'all', en:'All categories', zh:'全部' },
+  { id:'productivity', en:'Productivity', zh:'生产力' },
+  { id:'health', en:'Health & wellness', zh:'健康 & 养生' },
+  { id:'finance', en:'Personal finance', zh:'个人理财' },
+  { id:'parenting', en:'Parenting', zh:'育儿' },
+  { id:'tools', en:'Software tools', zh:'软件工具' },
+];
+
+const PAINS = [
+  { cat:'productivity', source:'Reddit · r/productivity', en:'I have 47 tabs open. I cannot find the one I need. There must be a better way to manage browser memory.', zh:'我开了 47 个标签页。找不到我要的那个。一定有更好的浏览器记忆方式。', meta:'1.2k upvotes · 380 comments', tags:['#chronic','#high-volume','#daily']},
+  { cat:'productivity', source:'Reddit · r/getmotivated', en:'I keep starting projects and not finishing them. I have 23 half-built things in a Notion graveyard.', zh:'我不断开始项目却完不成。Notion 墓园里有 23 个半成品。', meta:'4.8k upvotes · 1.1k comments', tags:['#chronic','#viral']},
+  { cat:'health', source:'Reddit · r/sleep', en:'Why is there no sleep tracker that actually tells me what to change tomorrow night, instead of just showing me how badly I slept?', zh:'为什么没有一个睡眠追踪器告诉我明晚该怎么调整，而不是只展示我睡得多糟？', meta:'2.3k upvotes', tags:['#unmet-need','#actionable']},
+  { cat:'health', source:'Quora', en:'Why does every meal-tracking app assume I want to lose weight? Some of us are trying to eat for cognition.', zh:'为什么每个饮食追踪器都假设我要减肥？有些人是为认知而吃。', meta:'~2k followers', tags:['#niche','#under-served']},
+  { cat:'finance', source:'Reddit · r/personalfinance', en:'I want to know how much I will have in 30 years if I keep my current savings rate. Every calculator either oversimplifies or requires a finance degree.', zh:'我想知道按当前存钱速度 30 年后会有多少。所有计算器要么过简化，要么需金融学位。', meta:'8.2k upvotes', tags:['#chronic','#high-intent']},
+  { cat:'finance', source:'X', en:'Banks: "we offer 0.01% APY". Same banks lending my deposits at 9%. I want a tool that shows me where my money is being arbitraged.', zh:'银行：「我们提供 0.01% 年化」。同一银行以 9% 出借我的存款。我想要个工具显示我的钱被套利在哪。', meta:'14k retweets', tags:['#anger','#novel-angle']},
+  { cat:'parenting', source:'Reddit · r/Parenting', en:'I just want one app that consolidates my kid\'s school portal, the soccer schedule, the dentist reminders, and the camp registrations. They are all separate.', zh:'我只想要一个应用整合孩子的校园门户、足球时间表、牙医提醒、夏令营报名。全是分开的。', meta:'3.4k upvotes', tags:['#chronic','#high-willingness-to-pay']},
+  { cat:'tools', source:'Reddit · r/SaaS', en:'I would pay $100/mo for a tool that watches my codebase and tells me what tests I should write. Why does this not exist in 2026?', zh:'我愿付 $100/月购买能监视代码库并告诉我该写什么测试的工具。2026 年怎么还没人做？', meta:'5.7k upvotes', tags:['#high-intent','#paying']},
+  { cat:'tools', source:'Hacker News', en:'My dev environment has 14 background processes I never started. I want a process explorer that explains what each one is for in plain English.', zh:'我的开发环境有 14 个我从未启动的后台进程。我想要一个进程查看器以朴素英语解释每个用途。', meta:'412 points · 218 comments', tags:['#under-served','#cross-platform']},
+  { cat:'productivity', source:'Quora', en:'How do I make AI assistants remember what I told them last week? Every conversation feels like meeting a goldfish.', zh:'怎样让 AI 助手记得我上周告诉它什么？每次对话都像见一只金鱼。', meta:'~5k views', tags:['#aligned','#crosses-AI']},
+];
+
+const TRENDS = [
+  { topic:{en:'AI memory & long-term context', zh:'AI 记忆与长上下文'}, sub:{en:'cross-conversation persistence', zh:'跨对话持久化'}, vel:'+47%/wk', velCls:'high', platforms:['Reddit','HN','GitHub','X'], score:88 },
+  { topic:{en:'AI test generation', zh:'AI 测试生成'}, sub:{en:'auto-write tests for codebases', zh:'为代码库自动写测试'}, vel:'+42%/wk', velCls:'high', platforms:['Reddit','HN','GitHub','PH'], score:85 },
+  { topic:{en:'Sleep coaching (actionable)', zh:'睡眠教练（可行动）'}, sub:{en:'beyond passive tracking', zh:'超越被动追踪'}, vel:'+31%/wk', velCls:'high', platforms:['Reddit','TikTok','Pinterest','Quora'], score:82 },
+  { topic:{en:'Family logistics consolidation', zh:'家庭事务整合'}, sub:{en:'one app for all schools+activities', zh:'一个 app 整合所有校 + 活动'}, vel:'+26%/wk', velCls:'high', platforms:['Reddit','PH','Meta','Quora'], score:79 },
+  { topic:{en:'Browser tab management', zh:'浏览器标签管理'}, sub:{en:'memory + AI categorization', zh:'记忆 + AI 分类'}, vel:'+24%/wk', velCls:'high', platforms:['Reddit','HN','PH','GitHub'], score:77 },
+  { topic:{en:'Personal-finance projections (long-horizon)', zh:'长期个人理财投射'}, sub:{en:'30-year forward projection', zh:'30 年向前投射'}, vel:'+19%/wk', velCls:'med', platforms:['Reddit','GT','Quora'], score:71 },
+  { topic:{en:'Cognition-focused nutrition', zh:'认知导向营养'}, sub:{en:'eat for thinking, not weight', zh:'为思考而食，非为减肥'}, vel:'+18%/wk', velCls:'med', platforms:['TikTok','Pinterest','Reddit'], score:69 },
+  { topic:{en:'Yield-arbitrage transparency', zh:'收益套利透明化'}, sub:{en:'show where my money is lent', zh:'展示我的钱被借去哪里'}, vel:'+22%/wk', velCls:'high', platforms:['X','Reddit','HN'], score:74 },
+  { topic:{en:'Dev-environment introspection', zh:'开发环境自省'}, sub:{en:'plain-English process explainer', zh:'朴素英语进程讲解器'}, vel:'+15%/wk', velCls:'med', platforms:['HN','GitHub','Reddit'], score:65 },
+  { topic:{en:'Slow / dumb-phone movement', zh:'慢手机 / 笨手机运动'}, sub:{en:'opt-out from infinite feed', zh:'退出无限信息流'}, vel:'+34%/wk', velCls:'high', platforms:['TikTok','Pinterest','Reddit','X'], score:81 },
+  { topic:{en:'Mid-career reskilling tools', zh:'中年再技能工具'}, sub:{en:'40+ workforce, AI-pivot', zh:'40+ 人群、AI 转型'}, vel:'+12%/wk', velCls:'low', platforms:['LinkedIn','Reddit','Quora'], score:58 },
+  { topic:{en:'AI receipt / expense audit', zh:'AI 收据 / 报销审计'}, sub:{en:'auto-process receipts → tax', zh:'自动处理收据 → 报税'}, vel:'+27%/wk', velCls:'high', platforms:['Reddit','PH','GitHub','HN'], score:78 },
+];
+
+const IDEAS = [
+  { num:'IDEA 01', name:{en:'AI Memory Layer for Personal Assistants', zh:'个人助理的 AI 记忆层'},
+    desc:{en:'A protocol-level "memory store" any AI assistant can read from and write to. The user owns it. Every assistant becomes context-aware on day one.', zh:'一个协议级别的「记忆存储」，任何 AI 助手皆可读写。用户拥有之。每个助手第一天起即具有上下文意识。'},
+    mix:{en:'<b>Reddit pain:</b> "AI keeps forgetting" + <b>HN trend:</b> persistent context + <b>GitHub:</b> 8 starred libs in 90 days', zh:'<b>Reddit 痛点：</b>「AI 不断遗忘」 + <b>HN 趋势：</b>持久上下文 + <b>GitHub：</b>90 天内 8 个新热门库'},
+    scores:{demand:88,comp:55,novel:78,speed:90}, total:88 },
+  { num:'IDEA 02', name:{en:'Test-from-Codebase AI Service', zh:'代码库自动测试 AI 服务'},
+    desc:{en:'Watches a repo, generates and maintains tests on every PR, learns from human edits. SaaS at $50-200/mo. Targets the "I would pay for this" voice in r/SaaS.', zh:'监视代码库，每个 PR 生成并维护测试，从人类编辑中学习。SaaS，$50-200/月。瞄准 r/SaaS 中「愿付费」之声。'},
+    mix:{en:'<b>Reddit pain:</b> 5.7k upvotes ($100/mo intent) + <b>GitHub trend:</b> rapid AI-test repo stars + <b>PH:</b> only 3 launches in 6 months', zh:'<b>Reddit 痛点：</b>5.7k 点赞（$100/月意图） + <b>GitHub 趋势：</b>AI 测试库星标快速增长 + <b>PH：</b>6 月仅 3 个发布'},
+    scores:{demand:91,comp:35,novel:82,speed:88}, total:90 },
+  { num:'IDEA 03', name:{en:'Family OS — One Schedule, Everything', zh:'家庭 OS —— 一个日程，全部一切'},
+    desc:{en:'A consolidating client over school portals, sports schedules, medical reminders, camp registrations. Read-only first, then automation. Subscription per family.', zh:'整合学校门户、运动日程、医疗提醒、夏令营报名的客户端。先只读，再自动化。按家庭订阅。'},
+    mix:{en:'<b>Reddit pain:</b> 3.4k upvotes (high willingness-to-pay) + <b>Meta Ads:</b> family-scheduler advertisers up 60% YoY + <b>Quora:</b> repeated questions', zh:'<b>Reddit 痛点：</b>3.4k 点赞（高付费意愿） + <b>Meta 广告：</b>家庭日程广告主同比 +60% + <b>Quora：</b>问题反复出现'},
+    scores:{demand:80,comp:60,novel:65,speed:74}, total:73 },
+  { num:'IDEA 04', name:{en:'Dumb-Phone for Smartphone Native', zh:'适合智能机原生用户的笨手机'},
+    desc:{en:'A cleanly-designed, $300 device that looks like a smartphone but limits to 6 apps (call, text, maps, camera, music, calculator). Targets the rising opt-out movement.', zh:'设计干净、$300 的设备，外观如智能机，但限于 6 个 app（通话、短信、地图、相机、音乐、计算器）。瞄准上升中的退出信息流运动。'},
+    mix:{en:'<b>TikTok trend:</b> "dumb phone" videos +180% YoY + <b>Pinterest Predicts 2026:</b> "intentional tech" + <b>Reddit:</b> r/dumbphones at 95k members', zh:'<b>TikTok 趋势：</b>「笨手机」视频同比 +180% + <b>Pinterest 2026 预测：</b>「有意识科技」 + <b>Reddit：</b>r/dumbphones 9.5 万成员'},
+    scores:{demand:74,comp:30,novel:82,speed:68}, total:75 },
+  { num:'IDEA 05', name:{en:'Long-Horizon Personal Finance Calculator', zh:'长尺度个人财务计算器'},
+    desc:{en:'A 30-year-projection tool that\'s simple-by-default and gets sophisticated only as you ask for it. Subscription or freemium. Pair with a financial advisor for revenue.', zh:'30 年向前投射工具，默认简单，仅在你深入提问时变得复杂。订阅或免费增值。与理财顾问合作获取收入。'},
+    mix:{en:'<b>Reddit pain:</b> 8.2k upvotes (chronic, high-intent) + <b>Google Trends:</b> "retirement calculator" +24% YoY + <b>Meta Ads:</b> robo-advisors crowded, simple tools rare', zh:'<b>Reddit 痛点：</b>8.2k 点赞（慢性、高意图） + <b>Google Trends：</b>「退休计算器」同比 +24% + <b>Meta 广告：</b>机器人顾问拥挤、简单工具稀缺'},
+    scores:{demand:78,comp:55,novel:60,speed:65}, total:67 },
+  { num:'IDEA 06', name:{en:'Sleep Action Engine', zh:'睡眠行动引擎'},
+    desc:{en:'Differentiates from passive trackers by recommending one specific change per night based on yesterday\'s data. "Stop coffee 2 hours earlier." Specific, actionable, daily.', zh:'与被动追踪器的区别：基于昨日数据每晚推荐一项具体变化。「咖啡早 2 小时停」。具体、可行、每日。'},
+    mix:{en:'<b>Reddit pain:</b> 2.3k upvotes (clear unmet need) + <b>TikTok:</b> sleep-hacking +95% + <b>PH:</b> 12 trackers, 0 action engines', zh:'<b>Reddit 痛点：</b>2.3k 点赞（明确未满足） + <b>TikTok：</b>睡眠优化 +95% + <b>PH：</b>12 个追踪器，0 行动引擎'},
+    scores:{demand:82,comp:42,novel:78,speed:80}, total:80 },
+];
+
+const SCORE_AXES = [
+  { cls:'s1', n:{en:'Signal Strength', zh:'信号强度'}, sub:{en:'how loudly people are asking', zh:'人们呼喊的响度'}, w:'30%', desc:{en:'Volume × emotion. Aggregated across Reddit upvotes, Quora question views, and X engagement on the underlying complaint.', zh:'量 × 情绪。在 Reddit 点赞、Quora 问题浏览量、X 互动度间聚合。'} },
+  { cls:'s2', n:{en:'Growth Rate', zh:'增长率'}, sub:{en:'how fast it\'s rising', zh:'上升速度'}, w:'30%', desc:{en:'Week-over-week growth in the topic\'s mention/search frequency. Privileges acceleration over absolute volume.', zh:'主题提及/搜索频率的周环比增长。优先加速度，而非绝对量。'} },
+  { cls:'s3', n:{en:'Cross-Platform Alignment', zh:'跨平台对齐'}, sub:{en:'how many sources agree', zh:'多少来源一致'}, w:'25%', desc:{en:'Number of platform-types showing the same trend. 3+ platform-types = aligned signal = high confidence.', zh:'显示同一趋势的平台类型数量。3+ 平台类型 = 对齐信号 = 高置信。'} },
+  { cls:'s4', n:{en:'Competition Density', zh:'竞争密度'}, sub:{en:'how crowded the space is', zh:'空间拥挤度'}, w:'15%', desc:{en:'Existing solutions on Product Hunt + active Meta ads on the keyword. Subtracted from the score: dense markets reduce opportunity.', zh:'Product Hunt 上既存方案 + 关键词上的 Meta 活跃广告。从分数中减去：密集市场降低机会。'} },
+];
+
+const CORR_TOPICS = [
+  { id:'memory', name:{en:'AI Memory', zh:'AI 记忆'}, x:200, y:200, plats:['reddit','hn','github','x'] },
+  { id:'tests', name:{en:'AI Tests', zh:'AI 测试'}, x:400, y:140, plats:['reddit','hn','github','ph'] },
+  { id:'sleep', name:{en:'Sleep Action', zh:'睡眠行动'}, x:600, y:200, plats:['reddit','tiktok','pinterest','quora'] },
+  { id:'family', name:{en:'Family OS', zh:'家庭 OS'}, x:850, y:140, plats:['reddit','ph','meta','quora'] },
+  { id:'tabs', name:{en:'Tab Mgmt', zh:'标签管理'}, x:1050, y:230, plats:['reddit','hn','ph','github'] },
+  { id:'finance', name:{en:'Long Finance', zh:'长尺度财务'}, x:200, y:380, plats:['reddit','google','quora'] },
+  { id:'cognition', name:{en:'Cognition Diet', zh:'认知饮食'}, x:400, y:430, plats:['tiktok','pinterest','reddit'] },
+  { id:'yield', name:{en:'Yield Truth', zh:'收益透明'}, x:600, y:400, plats:['x','reddit','hn'] },
+  { id:'devops', name:{en:'Dev Introspect', zh:'开发自省'}, x:850, y:380, plats:['hn','github','reddit'] },
+  { id:'dumb', name:{en:'Dumb Phone', zh:'笨手机'}, x:1050, y:430, plats:['tiktok','pinterest','reddit','x'] },
+];
+const CORR_PLATFORMS = [
+  { id:'reddit', name:'Reddit', color:'#ff7a59' },
+  { id:'hn', name:'HN', color:'#56e6c8' },
+  { id:'github', name:'GitHub', color:'#5ee2a0' },
+  { id:'x', name:'X', color:'#7fb6e0' },
+  { id:'tiktok', name:'TikTok', color:'#ff5b9d' },
+  { id:'pinterest', name:'Pinterest', color:'#e0a0c8' },
+  { id:'ph', name:'PH', color:'#ffd166' },
+  { id:'quora', name:'Quora', color:'#b88fb5' },
+  { id:'meta', name:'Meta Ads', color:'#7fb6e0' },
+  { id:'google', name:'Google', color:'#7fb6e0' },
+];
+
+const CORR_CASES = [
+  { lbl:{en:'CASE A · 4-PLATFORM ALIGN', zh:'案例 A · 4 平台对齐'}, name:{en:'AI Memory', zh:'AI 记忆'}, desc:{en:'Reddit + HN + GitHub + X all flag the same gap within a 30-day window. Aligned-signal threshold passed → high-confidence opportunity.', zh:'Reddit + HN + GitHub + X 在 30 日内全部标记同一缺口。对齐阈值跨越 → 高置信度机会。'} },
+  { lbl:{en:'CASE B · 3-PLATFORM ALIGN', zh:'案例 B · 3 平台对齐'}, name:{en:'Sleep Action', zh:'睡眠行动'}, desc:{en:'Reddit pain + TikTok aesthetic + Pinterest aesthetic — three different signal types converge on the same niche. Especially valuable: novelty + demand both present.', zh:'Reddit 痛点 + TikTok 美学 + Pinterest 美学 —— 三种不同信号类型汇聚同一利基。尤其有价值：新奇 + 需求同时存在。'} },
+  { lbl:{en:'NULL CASE · 1-PLATFORM ONLY', zh:'空案例 · 仅 1 平台'}, name:{en:'(filtered out)', zh:'（已过滤）'}, desc:{en:'When only one platform shows a signal, it\'s usually noise: a viral thread, an ad campaign, or a media cycle. The system requires 3+ for action.', zh:'当只有一个平台显示信号时，通常是噪声：病毒帖子、广告投放或媒体周期。系统要求 3+ 才行动。'} },
+];
+
+const DASH_FILTERS = [
+  { id:'all', en:'All industries', zh:'全部行业' },
+  { id:'saas', en:'SaaS', zh:'SaaS' },
+  { id:'consumer', en:'Consumer', zh:'消费者' },
+  { id:'ai', en:'AI / ML', zh:'AI / ML' },
+  { id:'health', en:'Health', zh:'健康' },
+];
+
+const DASH_STATS = [
+  { k:{en:'TOP CATEGORY',zh:'最热类别'}, sub:{en:'AI Tools',zh:'AI 工具'}, v:'+42%', cls:'up' },
+  { k:{en:'COOLING',zh:'降温'}, sub:{en:'Web3 NFTs',zh:'Web3 NFT'}, v:'-31%', cls:'dn' },
+  { k:{en:'SURPRISE GAINER',zh:'意外上涨'}, sub:{en:'Dumb phones',zh:'笨手机'}, v:'+180%', cls:'up' },
+  { k:{en:'STEADY',zh:'稳定'}, sub:{en:'Personal finance',zh:'个人理财'}, v:'+12%', cls:'steady' },
+];
+
+const FUTURE = [
+  { conf:{en:'CONFIDENCE 78% · 2027 Q1', zh:'置信度 78% · 2027 第一季'}, name:{en:'AI Memory becomes a primitive', zh:'AI 记忆成为原语'},
+    desc:{en:'A standardized, user-owned memory layer for AI assistants emerges. By Q1 2027, expect ~5 platforms competing, with one (likely backed by Anthropic, OpenAI, or a new entrant) becoming the de facto interface. <strong>Today\'s weak signal:</strong> 8 GitHub libraries with 3-15k stars, no clear leader.', zh:'一个标准化、用户拥有的 AI 助手记忆层出现。到 2027 Q1，预计约 5 个平台竞争，其中一个（可能由 Anthropic、OpenAI 或新进入者背书）成为事实接口。<strong>今日弱信号：</strong>8 个 GitHub 库，3-15k 星标，无明显领跑者。'},
+    basis:{en:'<b>Pattern match:</b> resembles 2021-2023 LLM API consolidation. <b>Lead time:</b> 14-18 months from current weak-signal state.', zh:'<b>模式匹配：</b>类似 2021-2023 LLM API 整合。<b>提前期：</b>从当前弱信号状态算起 14-18 个月。'},
+    timing:{en:'⏱ Watch for the first $50M+ raise in this space — that\'s the trigger', zh:'⏱ 留意此空间首次 5000 万+ 融资 —— 即为触发点'} },
+  { conf:{en:'CONFIDENCE 65% · 2026 Q4', zh:'置信度 65% · 2026 第四季'}, name:{en:'Family-logistics SaaS reaches mainstream', zh:'家庭事务 SaaS 进入主流'},
+    desc:{en:'A simple, integrated family scheduler reaches 1M+ paying households by end of 2026. The complaint volume on Reddit is high; the existing tools (Cozi, Picniic) have small bases. Apple/Google are too generic. Window is open.', zh:'一个简单、整合的家庭日程器到 2026 年底达 100 万+ 付费家庭。Reddit 上抱怨量高；既存工具（Cozi、Picniic）基础小。苹果 / 谷歌过于通用。窗口开启。'},
+    basis:{en:'<b>Demand:</b> 3.4k Reddit upvotes (one of many). <b>Competition:</b> low. <b>Distribution channel:</b> family-Slack-like word of mouth.', zh:'<b>需求：</b>3.4k Reddit 点赞（仅众多之一）。<b>竞争：</b>低。<b>分发渠道：</b>类家庭版 Slack 的口碑。'},
+    timing:{en:'⏱ Pinterest Predicts 2026 listed "family rituals" as a top theme — confirms', zh:'⏱ Pinterest 2026 预测列出「家庭仪式」为头部主题 —— 确认'} },
+  { conf:{en:'CONFIDENCE 52% · 2027-2028', zh:'置信度 52% · 2027-2028'}, name:{en:'Anti-feed devices become a category', zh:'反信息流设备成为类别'},
+    desc:{en:'A small but serious category of $200-500 "intentional" devices — neither phones nor productivity tools — reaches mainstream consciousness. Brick, Light Phone, and successors. Driven by Gen Z burnout, parenting culture, and the smartphone-doesn\'t-need-replacing realization.', zh:'一类小但严肃的 $200-500「有意识」设备 —— 既非手机亦非生产力工具 —— 进入主流意识。Brick、Light Phone 及后继者。由 Z 世代倦怠、育儿文化、手机不需替换的自觉所驱动。'},
+    basis:{en:'<b>Pinterest Predicts 2026:</b> "intentional tech" listed. <b>TikTok:</b> 180% YoY. <b>r/dumbphones:</b> 95k members.', zh:'<b>Pinterest 2026 预测：</b>列出「有意识科技」。<b>TikTok：</b>同比 180%。<b>r/dumbphones：</b>9.5 万成员。'},
+    timing:{en:'⏱ Watch for first major retailer (Best Buy, Apple Store) carrying these', zh:'⏱ 留意首家大型零售商（百思买、苹果店）开始售卖'} },
+];
+
+/* ════════════════════════ I18N ════════════════════════ */
+function isZh(){ return document.body.classList.contains('zh'); }
+function applyLang(lang){
+  document.body.classList.toggle('zh', lang==='zh');
+  localStorage.setItem('so-lang', lang);
+  document.documentElement.lang = lang==='zh' ? 'zh-CN' : 'en';
+  document.getElementById('lang-btn').textContent = lang==='zh' ? 'EN' : '中文';
+  document.querySelectorAll('[data-en], [data-zh]').forEach(el=>{
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return;
+    const txt = lang==='zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+    if (txt != null) el.innerHTML = txt;
+  });
+  renderSources(); renderPainTabs(); renderPains(); renderTrends(); renderIdeas(); renderScoreAxes(); renderCorr(); renderDashFilters(); renderDashStats(); renderDashChart(); renderHeatmap(); renderFuture();
+}
+document.getElementById('lang-btn').onclick=()=>applyLang(isZh()?'en':'zh');
+
+/* ════════════════════════ MODULE 1 — SOURCES ════════════════════════ */
+function renderSources(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('src-stage').innerHTML = SOURCES.map(s=>`
+    <div class="src-card ${s.cls}">
+      <div class="name">${s.name}</div>
+      <div class="signal-type">${s.signalType[lang]}</div>
+      <p>${s.desc[lang]}</p>
+      <div class="stats"><span>VOL</span><b>${s.vol}</b></div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 2 — PAIN ════════════════════════ */
+let curPainCat = 'all';
+function renderPainTabs(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('pain-tabs').innerHTML = PAIN_CATEGORIES.map(c=>
+    `<button class="pain-tab ${c.id===curPainCat?'active':''}" data-id="${c.id}">${c[lang]}</button>`).join('');
+  document.querySelectorAll('.pain-tab').forEach(b=>b.onclick=()=>{ curPainCat=b.dataset.id; renderPainTabs(); renderPains(); });
+}
+function renderPains(){
+  const lang = isZh()?'zh':'en';
+  const list = curPainCat==='all' ? PAINS : PAINS.filter(p=>p.cat===curPainCat);
+  document.getElementById('pain-grid').innerHTML = list.map(p=>`
+    <div class="pain-quote">
+      <div class="source">${p.source}</div>
+      <div class="text">"${p[lang]}"</div>
+      <div class="meta">${p.meta}</div>
+      <div class="signals">${p.tags.map(t=>`<span class="pain-tag">${t}</span>`).join('')}</div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 3 — TRENDS ════════════════════════ */
+function renderTrends(){
+  const lang = isZh()?'zh':'en';
+  const head = `<div class="trend-row head">
+    <div data-en="Rank" data-zh="排名">#</div>
+    <div data-en="Topic" data-zh="主题">${lang==='zh'?'主题':'Topic'}</div>
+    <div data-en="Velocity" data-zh="速度">${lang==='zh'?'速度':'Velocity'}</div>
+    <div data-en="Platforms" data-zh="平台">${lang==='zh'?'平台':'Platforms'}</div>
+    <div data-en="Score" data-zh="分数" style="text-align:right;">${lang==='zh'?'分数':'Score'}</div>
+  </div>`;
+  const sorted = [...TRENDS].sort((a,b)=>b.score-a.score);
+  const rows = sorted.map((t,i)=>`
+    <div class="trend-row">
+      <div class="rank">${i+1}</div>
+      <div class="topic">${t.topic[lang]}<small>${t.sub[lang]}</small></div>
+      <div class="velocity ${t.velCls}">${t.vel}</div>
+      <div class="platforms">${t.platforms.map(p=>`<span class="pf-pill">${p}</span>`).join('')}</div>
+      <div class="score">${t.score}</div>
+    </div>
+  `).join('');
+  document.getElementById('trend-list').innerHTML = head + rows;
+}
+
+/* ════════════════════════ MODULE 4 — IDEAS ════════════════════════ */
+function renderIdeas(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('idea-stage').innerHTML = IDEAS.map(i=>`
+    <div class="idea-card">
+      <div class="num">${i.num}</div>
+      <h5>${i.name[lang]}</h5>
+      <p>${i.desc[lang]}</p>
+      <div class="mix">${i.mix[lang]}</div>
+      <div class="scores">
+        <div class="idea-score demand"><div class="k">${lang==='zh'?'需求':'Demand'}</div><div class="v">${i.scores.demand}</div></div>
+        <div class="idea-score comp"><div class="k">${lang==='zh'?'竞争':'Comp'}</div><div class="v">${i.scores.comp}</div></div>
+        <div class="idea-score novel"><div class="k">${lang==='zh'?'新奇':'Novel'}</div><div class="v">${i.scores.novel}</div></div>
+        <div class="idea-score speed"><div class="k">${lang==='zh'?'速度':'Speed'}</div><div class="v">${i.scores.speed}</div></div>
+      </div>
+      <div class="total">
+        <span class="lbl">${lang==='zh'?'总分':'TOTAL'}</span>
+        <span class="v">${i.total}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 5 — SCORING ════════════════════════ */
+function renderScoreAxes(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('score-axes').innerHTML = SCORE_AXES.map(a=>`
+    <div class="score-axis ${a.cls}">
+      <div class="top">
+        <div class="name">${a.n[lang]}<small>${a.sub[lang]}</small></div>
+        <div class="weight">× ${a.w}</div>
+      </div>
+      <p>${a.desc[lang]}</p>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 6 — CORRELATION ════════════════════════ */
+function renderCorr(){
+  const lang = isZh()?'zh':'en';
+  const svg = document.getElementById('corr-svg');
+  let html = '';
+  // Platform color lookup
+  const colorOf = {};
+  CORR_PLATFORMS.forEach(p=>colorOf[p.id]=p.color);
+  // Edges (topic to its platforms — represented as platform clusters around each topic)
+  CORR_TOPICS.forEach(t=>{
+    t.plats.forEach((p,i)=>{
+      const angle = (i / Math.max(t.plats.length, 1)) * Math.PI * 2 - Math.PI/2;
+      const px = t.x + Math.cos(angle) * 50;
+      const py = t.y + Math.sin(angle) * 50;
+      html += `<line x1="${t.x}" y1="${t.y}" x2="${px}" y2="${py}" stroke="${colorOf[p]||'#ffffff'}" stroke-width="1.6" opacity=".7"/>`;
+      html += `<circle cx="${px}" cy="${py}" r="6" fill="${colorOf[p]||'#ffffff'}" opacity=".85"/>`;
+    });
+  });
+  // Topic nodes
+  CORR_TOPICS.forEach(t=>{
+    const aligned = t.plats.length >= 3;
+    const r = aligned ? 18 : 14;
+    const fill = aligned ? '#56e6c8' : '#1a212e';
+    const stroke = aligned ? '#56e6c8' : 'rgba(86,230,200,.4)';
+    html += `<circle cx="${t.x}" cy="${t.y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`;
+    html += `<text x="${t.x}" y="${t.y+5}" text-anchor="middle" fill="${aligned?'#0a0e16':'#e6ecf2'}" font-family="IBM Plex Mono" font-size="9" font-weight="600">${t.plats.length}</text>`;
+    html += `<text x="${t.x}" y="${t.y+r+18}" text-anchor="middle" fill="#e6ecf2" font-family="Manrope" font-size="11" font-weight="600">${t.name[lang]}</text>`;
+  });
+  // Legend
+  html += `<g transform="translate(40,500)">`;
+  CORR_PLATFORMS.forEach((p,i)=>{
+    const x = i * 110;
+    html += `<circle cx="${x}" cy="0" r="5" fill="${p.color}"/>`;
+    html += `<text x="${x+10}" y="4" fill="#e6ecf2" font-family="IBM Plex Mono" font-size="10">${p.name}</text>`;
+  });
+  html += `</g>`;
+  svg.innerHTML = html;
+  // Cases
+  document.getElementById('corr-cases').innerHTML = CORR_CASES.map(c=>`
+    <div class="corr-case">
+      <div class="lbl">${c.lbl[lang]}</div>
+      <h6>${c.name[lang]}</h6>
+      <p>${c.desc[lang]}</p>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ MODULE 7 — DASHBOARD ════════════════════════ */
+let curDashFilter = 'all';
+function renderDashFilters(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('dash-filters').innerHTML = DASH_FILTERS.map(f=>
+    `<button class="dash-filter ${f.id===curDashFilter?'active':''}" data-id="${f.id}">${f[lang]}</button>`).join('');
+  document.querySelectorAll('.dash-filter').forEach(b=>b.onclick=()=>{ curDashFilter=b.dataset.id; renderDashFilters(); renderDashChart(); });
+}
+function renderDashStats(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('dash-side').innerHTML = DASH_STATS.map(s=>`
+    <div class="dash-stat">
+      <div class="k">${s.k[lang]}<small>${s.sub[lang]}</small></div>
+      <div class="v ${s.cls}">${s.v}</div>
+    </div>
+  `).join('');
+}
+function renderDashChart(){
+  // Generate 30-day sparkline-ish chart with multiple series
+  const W = 800, H = 280, pad = 40;
+  const days = 30;
+  // 3 series: ai, consumer, baseline
+  const series = [
+    { color:'#56e6c8', name:'AI Tools', data: Array.from({length:days},(_,i)=>50 + Math.sin(i*0.3)*8 + i*1.4 + Math.random()*4) },
+    { color:'#ffd166', name:'Consumer', data: Array.from({length:days},(_,i)=>40 + Math.sin(i*0.4)*6 + i*0.6 + Math.random()*3) },
+    { color:'#7fb6e0', name:'Baseline', data: Array.from({length:days},(_,i)=>35 + Math.cos(i*0.2)*4 + Math.random()*2) },
+  ];
+  const allVals = series.flatMap(s=>s.data);
+  const max = Math.max(...allVals), min = Math.min(...allVals);
+  const xs = i => pad + (i/(days-1)) * (W - pad*2);
+  const ys = v => H - pad - ((v - min) / (max - min || 1)) * (H - pad*2);
+  let html = '';
+  // Grid
+  [0, 0.25, 0.5, 0.75, 1].forEach(p=>{
+    const y = pad + p * (H - pad*2);
+    html += `<line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="rgba(230,236,242,.06)"/>`;
+  });
+  // Series
+  series.forEach(s=>{
+    const pts = s.data.map((v,i)=>`${xs(i)},${ys(v)}`).join(' ');
+    html += `<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2"/>`;
+    // Last point dot
+    const last = s.data.length - 1;
+    html += `<circle cx="${xs(last)}" cy="${ys(s.data[last])}" r="4" fill="${s.color}"/>`;
+  });
+  // X labels
+  [0, 7, 14, 21, 29].forEach(i=>{
+    html += `<text x="${xs(i)}" y="${H-12}" text-anchor="middle" fill="#7a8294" font-family="IBM Plex Mono" font-size="10">d-${29-i}</text>`;
+  });
+  // Legend
+  series.forEach((s,i)=>{
+    html += `<rect x="${pad+i*120}" y="14" width="14" height="3" fill="${s.color}"/>`;
+    html += `<text x="${pad+18+i*120}" y="22" fill="#e6ecf2" font-family="IBM Plex Mono" font-size="11">${s.name}</text>`;
+  });
+  document.getElementById('dash-chart').innerHTML = html;
+}
+function renderHeatmap(){
+  // 7 days × 24 hours of activity intensity
+  const cells = [];
+  for (let d = 0; d < 7; d++) {
+    for (let h = 0; h < 24; h++) {
+      // Simulate: peak Tue-Thu mornings/evenings
+      let v = 0.2 + Math.random() * 0.3;
+      if (h >= 8 && h <= 11) v += 0.4;
+      if (h >= 19 && h <= 22) v += 0.3;
+      if (d >= 1 && d <= 4) v += 0.15;
+      v = Math.min(1, v);
+      cells.push(v);
+    }
+  }
+  // Render as 7 rows × 24 cols
+  let html = '';
+  for (let h = 0; h < 24; h++) {
+    for (let d = 0; d < 7; d++) {
+      const v = cells[d * 24 + h];
+      const bg = `rgba(86,230,200,${0.05 + v * 0.85})`;
+      html += `<div class="heatmap-cell" style="background:${bg};" title="d${d} h${h}: ${(v*100).toFixed(0)}%"></div>`;
+    }
+  }
+  // Better: 7 cols × 24 rows for vertical heatmap
+  const grid = document.getElementById('heatmap-grid');
+  grid.style.gridTemplateColumns = 'repeat(24, 1fr)';
+  let h2 = '';
+  for (let d = 0; d < 7; d++) {
+    for (let h = 0; h < 24; h++) {
+      const v = cells[d * 24 + h];
+      const bg = `rgba(86,230,200,${0.05 + v * 0.85})`;
+      h2 += `<div class="heatmap-cell" style="background:${bg};aspect-ratio:1;" title="day ${d+1}, hour ${h}"></div>`;
+    }
+  }
+  grid.innerHTML = h2;
+}
+
+/* ════════════════════════ MODULE 8 — FUTURE ════════════════════════ */
+function renderFuture(){
+  const lang = isZh()?'zh':'en';
+  document.getElementById('fut-stage').innerHTML = FUTURE.map(f=>`
+    <div class="fut-card">
+      <div class="conf">${f.conf[lang]}</div>
+      <h5>${f.name[lang]}</h5>
+      <p>${f.desc[lang]}</p>
+      <div class="basis">${f.basis[lang]}</div>
+      <div class="timing">${f.timing[lang]}</div>
+    </div>
+  `).join('');
+}
+
+/* ════════════════════════ INIT ════════════════════════ */
+applyLang(localStorage.getItem('so-lang') || 'en');
+
+const io = new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting && e.target.classList.add('in')), {threshold:.12});
+document.querySelectorAll('.section-head, .src-stage, .pain-stage, .trend-stage, .idea-stage, .score-stage, .corr-stage, .dash-stage, .fut-stage').forEach(el=>{
+  el.classList.add('fadeup'); io.observe(el);
+});
+</script>
+</body>
+</html>
